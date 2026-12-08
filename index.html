@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nikhil Varma | Finance Professional & Data Analytics</title>
+<meta name="description" content="Nikhil Varma is a finance professional specialising in financial analysis, reporting automation, KPI dashboards, and data-driven decision support." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-900:#070d1c;
+  --navy-800:#0a1428;
+  --navy-700:#0e1c36;
+  --navy-600:#132546;
+  --card:rgba(255,255,255,.045);
+  --border:rgba(120,170,255,.16);
+  --text:#e8eefc;
+  --muted:#9fb0cd;
+  --accent:#38bdf8;
+  --accent-2:#22d3ee;
+  --accent-3:#818cf8;
+  --success:#34d399;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(56,189,248,.16), transparent 60%),
+    radial-gradient(700px 450px at 5% 15%, rgba(129,140,248,.14), transparent 60%),
+    var(--navy-900);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,92%);margin:auto}
+section{padding:96px 0}
+.section-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'JetBrains Mono',monospace;font-size:.78rem;
+  color:var(--accent);letter-spacing:.16em;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.section-label::before{content:"";width:28px;height:1px;background:var(--accent)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:18px}
+h3{font-size:1.15rem}
+p{color:var(--muted)}
+.muted{color:var(--muted)}
+.accent{color:var(--accent)}
+.gradient-text{
+  background:linear-gradient(100deg,#38bdf8,#22d3ee 45%,#818cf8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:13px 22px;border-radius:999px;font-weight:600;font-size:.94rem;
+  border:1px solid transparent;transition:.22s ease;cursor:pointer;
+}
+.btn-primary{
+  background:linear-gradient(120deg,var(--accent),var(--accent-2));
+  color:#04121f;box-shadow:0 12px 34px rgba(56,189,248,.22);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(56,189,248,.32)}
+.btn-ghost{border-color:var(--border);background:rgba(255,255,255,.03);color:var(--text)}
+.btn-ghost:hover{border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.08);transform:translateY(-2px)}
+
+header{
+  position:fixed;inset:0 0 auto;z-index:50;
+  backdrop-filter:blur(16px);
+  background:rgba(7,13,28,.72);
+  border-bottom:1px solid rgba(120,170,255,.09);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--accent-3));
+  color:#04121f;font-weight:800;
+}
+.nav-links{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{display:flex;gap:10px}
+.menu-btn{display:none;background:none;border:0;color:var(--text);font-size:1.5rem}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;
+  border:1px solid var(--border);background:rgba(56,189,248,.07);
+  color:var(--accent);font-size:.82rem;font-weight:600;margin-bottom:22px;
+}
+.hero h1{font-size:clamp(2.7rem,6vw,4.5rem);font-weight:800;margin-bottom:20px}
+.hero p{font-size:1.08rem;max-width:560px;margin-bottom:32px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:38px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:540px}
+.stat{
+  padding:18px;border-radius:14px;background:var(--card);
+  border:1px solid var(--border);
+}
+.stat strong{display:block;font-size:1.55rem;color:var(--text)}
+.stat span{font-size:.76rem;color:var(--muted)}
+.dashboard{
+  border:1px solid var(--border);border-radius:24px;padding:22px;
+  background:linear-gradient(160deg,rgba(19,37,70,.9),rgba(10,20,40,.85));
+  box-shadow:0 30px 80px rgba(2,8,20,.55);
+}
+.dashboard-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.dashboard-top h3{font-size:.98rem}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--success);box-shadow:0 0 0 5px rgba(52,211,153,.13)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+.kpi{
+  padding:16px;border-radius:14px;background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+}
+.kpi span{font-size:.74rem;color:var(--muted)}
+.kpi strong{display:block;font-size:1.4rem;margin-top:4px}
+.kpi .up{color:var(--success);font-size:.75rem}
+.chart{
+  height:150px;border-radius:14px;border:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(56,189,248,.08),transparent);
+  display:flex;align-items:flex-end;gap:10px;padding:18px;
+}
+.bar{
+  flex:1;border-radius:7px 7px 3px 3px;
+  background:linear-gradient(180deg,var(--accent),rgba(56,189,248,.18));
+}
+
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:28px;transition:.25s ease;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(56,189,248,.4);box-shadow:0 22px 55px rgba(3,10,25,.45)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+.about-card{padding:28px}
+.about-list{list-style:none;margin-top:18px;display:grid;gap:12px}
+.about-list li{display:flex;gap:11px;color:var(--muted);font-size:.95rem}
+.about-list li::before{content:"▹";color:var(--accent)}
+
+.project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.project-icon{
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.25);
+  color:var(--accent);font-size:1.25rem;
+}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tag{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;
+  padding:6px 11px;border-radius:999px;color:var(--accent);
+  background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);
+}
+.project-links{display:flex;gap:10px;margin-top:18px}
+.project-result{
+  margin-top:16px;padding:13px 15px;border-radius:12px;
+  background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);
+  color:#bbf7d0;font-size:.88rem;
+}
+
+.timeline{position:relative;margin-top:34px}
+.timeline::before{
+  content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--accent),rgba(129,140,248,.2));
+}
+.role{position:relative;padding-left:38px;margin-bottom:26px}
+.role::before{
+  content:"";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;
+  background:var(--navy-800);border:2px solid var(--accent);
+}
+.role-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:7px}
+.role-company{color:var(--accent);font-weight:600}
+.role-date{
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);
+  border:1px solid var(--border);padding:4px 10px;border-radius:999px;
+}
+.role ul{margin-top:12px;padding-left:18px;color:var(--muted)}
+.role li{margin-bottom:8px}
+
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill-group h3{margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.skill-group h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.skill{
+  display:inline-block;margin:5px 6px 5px 0;padding:7px 13px;border-radius:999px;
+  font-size:.82rem;color:var(--muted);background:rgba(255,255,255,.04);
+  border:1px solid var(--border);
+}
+.skill:hover{color:var(--text);border-color:rgba(56,189,248,.45)}
+
+.education-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.edu strong{display:block;margin-bottom:5px}
+.edu span{font-size:.85rem;color:var(--muted)}
+
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px}
+.contact-card{display:flex;gap:15px;align-items:center;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--border);margin-bottom:14px}
+.contact-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(56,189,248,.1);color:var(--accent)}
+.contact-card small{display:block;color:var(--muted);font-size:.75rem}
+.contact-card strong{font-size:.98rem}
+
+footer{padding:34px 0;border-top:1px solid rgba(120,170,255,.09);color:var(--muted);font-size:.85rem}
+.footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.reveal{opacity:0;transform:translateY(24px);transition:.7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero-grid,.about-grid,.contact-grid,.grid-2,.education-grid{grid-template-columns:1fr}
+  .skills-grid,.grid-3{grid-template-columns:1fr}
+  .nav-links,.nav-cta{display:none}
+  .menu-btn{display:block}
+  section{padding:72px 0}
+  .hero{padding:130px 0 60px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo"><span class="logo-mark">N</span> Nikhil Varma</a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary" href="#contact">Get in touch</a>
+    </div>
+    <button class="menu-btn">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="pill">● Available for finance & analytics opportunities</div>
+      <h1>Turning financial data into <span class="gradient-text">clear decisions</span>.</h1>
+      <p>
+        I’m <strong>Nikhil Varma</strong>, a finance professional based in Munich with experience in financial
+        analysis, month-end close, reporting automation, KPI dashboards, and business partnering.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn btn-ghost" href="https://github.com/Pythographer08" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-ghost" href="mailto:nik.var8300@gmail.com">Email me</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>62%</strong><span>Fewer reporting exceptions</span></div>
+        <div class="stat"><strong>40%</strong><span>Faster report preparation</span></div>
+        <div class="stat"><strong>70%</strong><span>Faster target screening</span></div>
+      </div>
+    </div>
+
+    <div class="dashboard reveal">
+      <div class="dashboard-top">
+        <h3>Finance Performance Snapshot</h3>
+        <span class="live-dot"></span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span>Reporting exceptions</span><strong>-62%</strong><span class="up">Process improvement</span></div>
+        <div class="kpi"><span>Consolidation cycle</span><strong>6 days</strong><span class="up">From 10 days</span></div>
+        <div class="kpi"><span>Report preparation</span><strong>-40%</strong><span class="up">Excel automation</span></div>
+        <div class="kpi"><span>Screening throughput</span><strong>26 / month</strong><span class="up">From 8 targets</span></div>
+      </div>
+      <div class="chart">
+        <div class="bar" style="height:38%"></div>
+        <div class="bar" style="height:55%"></div>
+        <div class="bar" style="height:44%"></div>
+        <div class="bar" style="height:72%"></div>
+        <div class="bar" style="height:58%"></div>
+        <div class="bar" style="height:86%"></div>
+        <div class="bar" style="height:68%"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <span class="section-label">About</span>
+    <h2>Finance meets <span class="gradient-text">automation</span>.</h2>
+    <div class="about-grid">
+      <div class="card about-card">
+        <p>
+          I help finance teams move from manual reporting to structured, decision-ready insight.
+          My work combines financial reporting, variance analysis, forecasting, close-cycle management,
+          and process automation.
+        </p>
+        <p style="margin-top:14px">
+          I am currently completing an MSc in Finance at EU Business School in Munich, following a
+          BA (Hons) in Accounting & Finance from the University of Stirling.
+        </p>
+        <ul class="about-list">
+          <li>Financial reporting, variance analysis, and management reporting</li>
+          <li>Budgeting, forecasting, and scenario planning</li>
+          <li>KPI dashboards and business performance analysis</li>
+          <li>Excel, Power BI, SQL, Python, and process automation</li>
+          <li>Business partnering, controls, and structured working</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Currently</h3>
+        <p style="margin-top:12px">MSc Finance · EU Business School, Munich</p>
+        <p class="muted">October 2024 – September 2026</p>
+        <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+        <h3>Previously</h3>
+        <p style="margin-top:12px">BA (Hons) Accounting & Finance</p>
+        <p class="muted">University of Stirling, UK · 2019–2022</p>
+        <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+        <h3>Languages</h3>
+        <p style="margin-top:12px">German — B1 · French — A2</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <span class="section-label">Experience</span>
+    <h2>Where I’ve created <span class="gradient-text">measurable impact</span>.</h2>
+    <div class="timeline">
+      <article class="role card">
+        <div class="role-meta">
+          <h3>Financial Analyst</h3>
+          <span class="role-company">MARCAS Global · Dubai, UAE</span>
+          <span class="role-date">Jan 2023 – Jan 2024</span>
+        </div>
+        <ul>
+          <li>Standardised month-end closing templates and coordinated reconciliations across five entities.</li>
+          <li>Reduced reporting exceptions by 62% and shortened the consolidation cycle from 10 to 6 days.</li>
+          <li>Built a weekly finance snapshot covering top-five KPIs and variance commentary.</li>
+          <li>Supported management in reducing working-capital decision turnaround time by 30%.</li>
+        </ul>
+      </article>
+
+      <article class="role card">
+        <div class="role-meta">
+          <h3>Junior Financial Analyst</h3>
+          <span class="role-company">Marksmen Exports · Tamil Nadu, India</span>
+          <span class="role-date">Jan 2024 – Jun 2024</span>
+        </div>
+        <ul>
+          <li>Automated recurring Excel reports using macros and dynamic PivotTables.</li>
+          <li>Reduced report-preparation time by 40% and freed approximately six analyst hours per week.</li>
+          <li>Designed an allocation workflow and monthly alignment meetings with operations.</li>
+          <li>Lowered allocation disputes by 75% while improving transparency for reviews.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <span class="section-label">Projects</span>
+    <h2>Analytics tools built for <span class="gradient-text">financial decisions</span>.</h2>
+    <div class="grid-2">
+
+      <article class="card">
+        <div class="project-head">
+          <div>
+            <h3>FinIntel Pro</h3>
+            <p class="muted">Multi-Agent Financial Analysis Platform</p>
+          </div>
+          <div class="project-icon">◈</div>
+        </div>
+        <p>
+          A full-stack financial-analysis platform with multi-agent data ingestion and templated outputs.
+          It is designed to streamline investment research, initial screening, and decision-ready reporting.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Automation</span>
+          <span class="tag">Financial Analysis</span>
+          <span class="tag">Data Ingestion</span>
+          <span class="tag">Workflow Design</span>
+        </div>
+        <div class="project-result">Reduced initial screening time per target by approximately 70% and increased monthly screening throughput from 8 to 26 targets.</div>
+        <div class="project-links">
+          <a class="btn btn-ghost" href="https://github.com/Pythographer08/FinIntel-Pro-" target="_blank" rel="noopener">View GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="project-head">
+          <div>
+            <h3>Investment Script</h3>
+            <p class="muted">Investment Analysis & Automation</p>
+          </div>
+          <div class="project-icon">◆</div>
+        </div>
+        <p>
+          A data-driven investment-analysis project focused on automating analytical workflows and
+          producing structured outputs for financial evaluation and decision support.
+        </p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Financial Modelling</span>
+          <span class="tag">Data Analysis</span>
+          <span class="tag">Automation</span>
+        </div>
+        <div class="project-result">Demonstrates the combination of finance knowledge, programming, and workflow automation to support investment analysis.</div>
+        <div class="project-links">
+          <a class="btn btn-ghost" href="https://github.com/Pythographer08/Investment-Script-" target="_blank" rel="noopener">View GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="project-head">
+          <div>
+            <h3>Financial Performance & KPI Dashboard</h3>
+            <p class="muted">Management Reporting & Variance Analysis</p>
+          </div>
+          <div class="project-icon">▤</div>
+        </div>
+        <p>
+          Built a KPI dashboard processing 109 data points with automated variance flags. The dashboard
+          surfaces underperforming metrics and converts outputs into concise, decision-ready summaries.
+        </p>
+        <div class="tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">KPI Dashboards</span>
+          <span class="tag">Variance Analysis</span>
+          <span class="tag">Management Reporting</span>
+        </div>
+        <div class="project-result">Cut management-review preparation time by 50% and supported monthly steering-meeting decisions.</div>
+      </article>
+
+      <article class="card">
+        <div class="project-head">
+          <div>
+            <h3>Finance Automation Workflow</h3>
+            <p class="muted">Excel Automation & Reporting</p>
+          </div>
+          <div class="project-icon">⚙</div>
+        </div>
+        <p>
+          Designed automated recurring reporting workflows using Excel macros and dynamic PivotTables,
+          improving reporting consistency and freeing analyst capacity for higher-value analysis.
+        </p>
+        <div class="tags">
+          <span class="tag">Excel</span>
+          <span class="tag">Macros</span>
+          <span class="tag">PivotTables</span>
+          <span class="tag">Process Improvement</span>
+        </div>
+        <div class="project-result">Reduced report-preparation time by 40% and freed approximately six analyst hours per week.</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <span class="section-label">Skills</span>
+    <h2>Tools and capabilities.</h2>
+    <div class="skills-grid">
+      <div class="card skill-group">
+        <h3>Finance</h3>
+        <div>
+          <span class="skill">Financial Reporting</span>
+          <span class="skill">Variance Analysis</span>
+          <span class="skill">Budgeting</span>
+          <span class="skill">Forecasting</span>
+          <span class="skill">Scenario Planning</span>
+          <span class="skill">Close-Cycle Management</span>
+          <span class="skill">Business Partnering</span>
+          <span class="skill">Controls & Compliance</span>
+        </div>
+      </div>
+      <div class="card skill-group">
+        <h3>Analytics & Tools</h3>
+        <div>
+          <span class="skill">Excel</span>
+          <span class="skill">Power BI</span>
+          <span class="skill">SQL</span>
+          <span class="skill">Python</span>
+          <span class="skill">SAP</span>
+          <span class="skill">Bloomberg Terminal</span>
+          <span class="skill">PitchBook</span>
+          <span class="skill">Microsoft 365</span>
+        </div>
+      </div>
+      <div class="card skill-group">
+        <h3>Technical & Languages</h3>
+        <div>
+          <span class="skill">Vyper</span>
+          <span class="skill">Rust</span>
+          <span class="skill">Linux</span>
+          <span class="skill">Windows</span>
+          <span class="skill">macOS</span>
+          <span class="skill">German — B1</span>
+          <span class="skill">French — A2</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="education-grid" style="margin-top:22px">
+      <div class="card edu">
+        <strong>MSc Finance</strong>
+        <span>EU Business School, Munich, Germany · October 2024 – September 2026</span>
+      </div>
+      <div class="card edu">
+        <strong>BA (Hons) Accounting & Finance</strong>
+        <span>University of Stirling, United Kingdom · September 2019 – July 2022</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <span class="section-label">Contact</span>
+    <h2>Let’s build something <span class="gradient-text">data-driven</span>.</h2>
+    <div class="contact-grid">
+      <div>
+        <p>
+          I’m open to finance, financial analysis, reporting, FP&A, and data-analytics opportunities.
+          Feel free to reach out to discuss a role, project, or collaboration.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+          <a class="btn btn-primary" href="mailto:nik.var8300@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://github.com/Pythographer08" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div>
+        <a class="contact-card" href="mailto:nik.var8300@gmail.com">
+          <div class="contact-icon">✉</div>
+          <div><small>Email</small><strong>nik.var8300@gmail.com</strong></div>
+        </a>
+        <a class="contact-card" href="tel:+971527288804">
+          <div class="contact-icon">☏</div>
+          <div><small>Phone</small><strong>+971 52 728 8804</strong></div>
+        </a>
+        <a class="contact-card" href="https://github.com/Pythographer08" target="_blank" rel="noopener">
+          <div class="contact-icon">⌥</div>
+          <div><small>GitHub</small><strong>github.com/Pythographer08</strong></div>
+        </a>
+        <div class="contact-card">
+          <div class="contact-icon">◎</div>
+          <div><small>Location</small><strong>Munich, Germany</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> Nikhil Varma. All rights reserved.</span>
+    <span>Finance · Analytics · Automation</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('visible'); });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
